@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1b">
+  <title>EquiVision AI | Horse vs Zebra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>EquiVision <b>AI</b></span>
+    </a>
+    <div class="top-status"><span class="status-dot"></span> MODEL ONLINE</div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENT IMAGE CLASSIFICATION</div>
+      <h1>Horse or <span>Zebra?</span></h1>
+      <p class="hero-copy">Upload an image and let AI identify what it sees.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="section-heading">
+          <div>
+            <div class="step-label">STEP 01</div>
+            <h2>Upload an image</h2>
+          </div>
+          <span class="file-tag">JPG · PNG · WEBP</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="upload-content" id="uploadContent">
+            <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></div>
+            <h3>Drop your image here</h3>
+            <p>or <span>browse files</span> from your device</p>
+            <small>Maximum file size: 10 MB</small>
+          </div>
+          <div class="preview-wrap hidden" id="previewWrap">
+            <img id="imagePreview" alt="Selected image preview">
+            <div class="preview-overlay"><span id="fileName">image.jpg</span><span class="change-hint">Click to change</span></div>
+          </div>
+        </label>
+
+        <div class="upload-footer">
+          <span><span class="tiny-shield">✓</span> Image processed locally by your server</span>
+          <button class="clear-button" id="clearButton" type="button" disabled>Remove image</button>
+        </div>
+
+        <button class="predict-button" id="predictButton" type="button" disabled>
+          <span class="button-label">Predict image</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <div class="error-message hidden" id="errorMessage" role="alert"></div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="section-heading">
+          <div>
+            <div class="step-label">STEP 02</div>
+            <h2>Prediction results</h2>
+          </div>
+          <span class="result-tag">LIVE ANALYSIS</span>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="scan-art">
+            <div class="scan-ring ring-one"></div>
+            <div class="scan-ring ring-two"></div>
+            <div class="scan-core"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2m10 0h2a1 1 0 0 1 1 1v2m0 10v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 12h8m-4-4v8"/></svg></div>
+          </div>
+          <h3>Waiting for an image</h3>
+          <p>Your prediction and confidence scores<br>will appear here.</p>
+        </div>
+
+        <div class="results hidden" id="results">
+          <div class="prediction-banner" id="predictionBanner">
+            <div class="prediction-symbol" id="predictionSymbol">Z</div>
+            <div class="prediction-text">
+              <span>THE MODEL PREDICTS</span>
+              <strong id="predictionName">Zebra</strong>
+            </div>
+            <div class="main-confidence"><strong id="mainConfidence">98.4%</strong><span>confidence</span></div>
+          </div>
+
+          <div class="chart-area">
+            <div class="chart-title-row"><h3>Class probabilities</h3><span>SOFTMAX OUTPUT</span></div>
+            <div class="probability-row">
+              <div class="probability-meta"><span class="class-name"><i class="class-dot horse-dot"></i> Horse</span><strong id="horseValue">0%</strong></div>
+              <div class="bar-track"><div class="bar-fill horse-fill" id="horseBar"></div></div>
+            </div>
+            <div class="probability-row">
+              <div class="probability-meta"><span class="class-name"><i class="class-dot zebra-dot"></i> Zebra</span><strong id="zebraValue">0%</strong></div>
+              <div class="bar-track"><div class="bar-fill zebra-fill" id="zebraBar"></div></div>
+            </div>
+          </div>
+
+          <div class="donut-section">
+            <div class="donut-chart" id="donutChart"><div class="donut-hole"><strong id="donutTop">98.4%</strong><span>TOP SCORE</span></div></div>
+            <div class="donut-legend">
+              <div><i class="class-dot horse-dot"></i><span>Horse</span><strong id="horseLegend">0%</strong></div>
+              <div><i class="class-dot zebra-dot"></i><span>Zebra</span><strong id="zebraLegend">0%</strong></div>
+            </div>
+          </div>
+          <p class="result-note">Confidence values are the model's softmax scores, not a guarantee of correctness.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>EquiVision AI</span><span>Powered by TensorFlow & Flask</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
